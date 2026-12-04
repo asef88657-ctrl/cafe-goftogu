@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5efe5">
+<meta name="description" content="کافه گفتگو؛ دورهمی‌های هفتگی، اتاق مطالعه و گروه‌های هم‌مسیر برای دانش‌آموزها.">
+<title>کافه گفتگو | یک فنجان، یک گفت‌وگو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   کافه گفتگو — design system
+   تم: کرم / قهوه‌ای / مریم‌گلی، RTL
+   ========================================================= */
+
+
+:root{
+  --bg:#f5efe5; --paper:#fffdf9; --ink:#29251f; --muted:#777065;
+  --brown:#60432f; --brown-2:#876044; --rust:#c96e43; --sage:#78816b;
+  --sage-soft:#e9eee2; --line:#e8dfd1; --line-2:#dad0be;
+  --danger:#b4472f; --ok:#4f7350;
+  --shadow:0 18px 48px #44321e14; --shadow-sm:0 8px 24px #39271208;
+  --radius:20px; --radius-lg:26px; --radius-sm:12px;
+  --font:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;
+  --wrap:min(1120px,calc(100% - 40px));
+}
+*{box-sizing:border-box}
+bdi{unicode-bidi:isolate}
+.timer-display,.admin-chart,.week-chart{direction:ltr}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+:focus-visible{outline:3px solid #87604455;outline-offset:2px;border-radius:8px}
+.wrap{width:var(--wrap);margin:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+
+/* ---------- buttons ---------- */
+.btn{
+  border:0;border-radius:13px;padding:11px 19px;font-weight:700;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  transition:transform .18s,background .18s,box-shadow .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{color:#fff;background:var(--brown);box-shadow:0 8px 20px #60432f25}
+.btn-primary:hover{background:#4d3525}
+.btn-quiet{background:var(--paper);border:1px solid var(--line);color:var(--brown)}
+.btn-quiet:hover{border-color:var(--brown-2)}
+.btn-rust{background:var(--rust);color:#fff}
+.btn-sage{background:var(--sage);color:#fff}
+.btn-sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn-block{width:100%}
+
+/* ---------- header ---------- */
+.header{height:78px;border-bottom:1px solid #60432f12;display:flex;align-items:center;position:sticky;top:0;z-index:40;background:#f5efe5ee;backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;width:var(--wrap)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.logo{width:42px;height:42px;border-radius:15px;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px #60432f30}
+.nav-links{display:flex;gap:24px;color:#625b50;font-size:13px;font-weight:500}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a:hover{color:var(--rust)}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--rust);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.menu{display:none;border:1px solid var(--line);background:var(--paper);color:var(--brown);font-size:20px;border-radius:11px;width:40px;height:40px;place-items:center}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:36px;align-items:center}
+.label{display:inline-flex;gap:8px;align-items:center;background:#eae3d6;color:#695943;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.label i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#889473}
+.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.32;letter-spacing:-1.4px;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero-copy>p{font-size:16px;color:var(--muted);max-width:510px;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:11px}
+.proof{display:flex;align-items:center;gap:12px;margin-top:26px;color:var(--muted);font-size:12px}
+.faces{direction:ltr;display:flex}
+.faces span{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg);margin-left:-8px;background:#dbbfa5;font-size:14px}
+.faces span:nth-child(2){background:#b9c2a9}
+.faces span:nth-child(3){background:#e6b991}
+.faces span:nth-child(4){background:#caa9a0}
+.hero-art{height:390px;position:relative;display:grid;place-items:center}
+.halo{position:absolute;width:330px;height:330px;border-radius:50%;background:#e7dbc8}
+.scene{width:min(370px,90%);height:310px;border-radius:30px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#96704f,#493326);box-shadow:0 24px 55px #3d2b1d38}
+.scene:before,.scene:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff26;border-radius:50%}
+.scene:after{width:440px;height:440px}
+.cup{position:relative;z-index:1;margin-top:25px;width:155px;height:125px;border-radius:12px 12px 55px 55px;background:#f8f0e3;display:grid;place-items:center;color:#795d46;font-weight:800;box-shadow:inset -10px -5px #e8dac8,0 18px 30px #24180f66}
+.cup:before{content:"";position:absolute;left:-29px;top:19px;width:43px;height:48px;border:10px solid #f8f0e3;border-right:0;border-radius:35px 0 0 35px}
+.coffee{position:absolute;top:-3px;width:118px;height:24px;border-radius:50%;background:#65442f;box-shadow:inset 0 5px #a57b58}
+.steam{position:absolute;top:37px;display:flex;gap:22px;z-index:2}
+.steam span{width:12px;height:54px;border-right:3px solid #fff9;border-radius:50%;transform:rotate(13deg);animation:steam 2.8s ease-in-out infinite}
+.steam span:nth-child(2){height:70px;animation-delay:.5s}
+.steam span:nth-child(3){height:45px;animation-delay:1s}
+@keyframes steam{50%{transform:translateY(-8px) rotate(13deg);opacity:.4}}
+.float{position:absolute;z-index:3;background:var(--paper);border-radius:14px;padding:9px 13px;font-size:12px;font-weight:700;box-shadow:var(--shadow);border:1px solid #eee6da}
+.float-top{top:39px;right:0}
+.float-bottom{bottom:35px;left:0}
+
+/* ---------- stats ---------- */
+.stats{border-block:1px solid var(--line);background:#f8f3ea}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:22px 0;text-align:center}
+.stats-inner b{display:block;font-size:26px;color:var(--brown);letter-spacing:-.5px}
+.stats-inner span{font-size:11.5px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.section{padding:66px 0}
+.section-head{text-align:center;max-width:660px;margin:0 auto 32px}
+.eyebrow{font-size:12px;font-weight:800;color:var(--rust)}
+h2{font-size:clamp(26px,3.4vw,37px);line-height:1.45;letter-spacing:-.5px;margin:7px 0}
+.section-head p{color:var(--muted);font-size:14px;margin:0}
+.section-head .row-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* ---------- events ---------- */
+.event-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.event{background:var(--paper);padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid #f0e8dc;display:flex;flex-direction:column;transition:.22s}
+.event:hover{transform:translateY(-3px);box-shadow:0 22px 52px #44321e1f}
+.event-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.date{padding:7px 12px;background:#f2e8db;color:var(--brown);border-radius:12px;font-size:12px;font-weight:700}
+.status{padding:5px 10px;border-radius:99px;background:#e7eee1;color:#647451;font-size:11px;font-weight:700}
+.status.full{background:#f6e3dd;color:#9c4a33}
+.status.soon{background:#f6ecd6;color:#8a6a22}
+.event .emoji{font-size:30px;line-height:1;margin:14px 0 0}
+.event h3{font-size:18.5px;margin:8px 0 4px;line-height:1.5}
+.event>p{font-size:13px;color:var(--muted);margin:0 0 14px;flex:1}
+.event-meta{display:flex;flex-wrap:wrap;gap:9px 16px;border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:#625b50}
+.event-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.seats{font-size:11.5px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:#eee6d8;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--brown-2));border-radius:99px}
+.empty{padding:34px 20px;text-align:center;color:var(--muted);font-size:13.5px;background:#f8f3ea;border:1px dashed var(--line-2);border-radius:var(--radius)}
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:34px;color:var(--muted);font-size:13px}
+.spinner{width:16px;height:16px;border:2px solid #d8cbb6;border-top-color:var(--brown);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- topics ---------- */
+.topics-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:none;color:#675e52;border-radius:99px;padding:6px 12px;font-size:12px}
+.chip.active,.chip:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
+.topic-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;padding:28px;border-radius:24px;background:#f0e8db;border:1px solid #e7dccb}
+.topic-panel h3{font-size:24px;margin:7px 0;line-height:1.5}
+.topic-panel p{margin:0;color:var(--muted);font-size:14px}
+.topic-illustration{min-height:185px;border-radius:19px;background:linear-gradient(135deg,#d8c5a8,#b4ad91);display:grid;place-items:center;font-size:74px}
+
+/* ---------- study ---------- */
+.study{background:#ebe4d8}
+.study-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.card{background:var(--paper);border:1px solid #eee6da;border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:17px;margin:0 0 4px}
+.card .hint{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.timer{text-align:center;padding:8px 0 4px}
+.timer-display{font-size:clamp(40px,7vw,54px);font-weight:800;letter-spacing:-1px;color:var(--brown);font-variant-numeric:tabular-nums;direction:ltr}
+.timer-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.timer-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.field{display:block;margin:11px 0}
+.field>span{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;
+  outline:none;background:#fff;transition:border .18s,box-shadow .18s;
+}
+.field textarea{resize:vertical;min-height:78px;line-height:1.7}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown-2);box-shadow:0 0 0 3px #87604420}
+.field-hint{font-size:11px;color:var(--muted);margin-top:4px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:#5c554b;margin:12px 0;line-height:1.7}
+.check input{width:17px;height:17px;margin-top:3px;accent-color:var(--brown);flex:0 0 auto}
+.week-chart{display:flex;align-items:flex-end;gap:7px;height:130px;padding:6px 2px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.week-chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.week-chart .bar-v{width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#a98a6b,#7d5c42);min-height:3px;transition:height .4s ease;position:relative}
+.week-chart .bar-v.is-today{background:linear-gradient(180deg,var(--rust),#a9562f)}
+.week-chart .lbl{font-size:10px;color:var(--muted);white-space:nowrap}
+.week-chart .col:last-child .lbl{color:var(--rust);font-weight:700}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;text-align:center}
+.mini-stats b{display:block;font-size:19px;color:var(--brown)}
+.mini-stats span{font-size:10.5px;color:var(--muted)}
+.log-list{list-style:none;margin:14px 0 0;padding:0;max-height:190px;overflow:auto}
+.log-list li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.log-list li:last-child{border:0}
+.log-list .subj{color:#5c554b}
+.log-list .mins{color:var(--brown);font-weight:700;white-space:nowrap}
+
+/* ---------- community ---------- */
+.filter-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.search-input,.select-input{padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);outline:none;font-size:13px}
+.search-input{flex:1;min-width:190px}
+.group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.group{background:var(--paper);border:1px solid #eee6da;border-radius:20px;padding:19px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}
+.group h3{font-size:16px;margin:0;line-height:1.5}
+.group .desc{font-size:12.5px;color:var(--muted);margin:0;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;background:#f2ece0;color:#6d6152;border-radius:99px;padding:3px 9px}
+.tag.sage{background:var(--sage-soft);color:#5a6a51}
+.group-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- steps / quote / faq ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step-num{width:37px;height:37px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-weight:800}
+.step h3{font-size:16px;margin:9px 0 3px}
+.step p{font-size:13px;color:var(--muted);margin:0}
+.quote{padding:8px 0 66px}
+.quote-card{padding:35px 22px;border-radius:24px;background:var(--brown);color:#fff;text-align:center}
+.quote-card blockquote{font-size:clamp(19px,3vw,26px);font-weight:600;margin:0 0 8px;line-height:1.7}
+.quote-card p{font-size:13px;color:#e2d4c7;margin:0}
+.faq{background:#ebe4d8}
+.faq-list{max-width:760px;margin:auto}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 17px;margin:10px 0}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;display:flex;justify-content:space-between;gap:15px;font-size:14px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"＋";color:var(--rust);font-size:19px}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:13px;color:var(--muted);margin:0;padding:0 0 14px}
+
+/* ---------- footer ---------- */
+.footer{background:#29251f;color:#f0e9dd;padding:30px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer .brand{color:#fff}
+.footer p{color:#c1b8ab;font-size:12px;margin:4px 0 0}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:#e1d7c9}
+.footer-links a:hover{color:#f0a779}
+
+/* ---------- modal ---------- */
+.modal-bg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#211b16ad;z-index:100;backdrop-filter:blur(3px)}
+.modal-bg.open{display:flex}
+.modal{width:min(470px,100%);max-height:92dvh;overflow:auto;padding:26px;background:var(--paper);border-radius:22px;position:relative;box-shadow:0 20px 70px #0004}
+.modal.wide{width:min(700px,100%)}
+.modal-close{position:absolute;left:14px;top:8px;border:0;background:none;font-size:25px;color:var(--muted);line-height:1;padding:4px}
+.modal h2{font-size:22px;margin:0 0 4px}
+.modal>p.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.modal .btn[type=submit]{width:100%;margin-top:8px}
+.notice{display:none;margin-top:12px;padding:11px 13px;border-radius:12px;background:#e9efe3;color:#4c6142;font-size:13px;line-height:1.7}
+.notice.show{display:block}
+.notice.error{background:#f8e5df;color:#8f3f2a}
+.privacy{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.8}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,140%);
+  background:#29251f;color:#fff;padding:12px 20px;border-radius:14px;font-size:13px;
+  box-shadow:0 16px 40px #0004;z-index:200;transition:transform .3s ease;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- demo banner ---------- */
+.demo-bar{background:#f6ecd6;color:#7a5f1f;font-size:12px;padding:8px 16px;text-align:center;line-height:1.7;border-bottom:1px solid #ecdfbd}
+.demo-bar code{background:#fff5d9;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .study-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr);gap:16px}
+  .hero-art{height:330px}
+  .halo{width:285px;height:285px}
+  .scene{height:275px}
+}
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr;gap:12px}
+  .hero-art{order:-1;height:280px}
+  .scene{width:270px;height:245px}
+  .halo{width:235px;height:235px}
+  .float-top{top:8px}
+  .float-bottom{bottom:2px}
+  .steps{grid-template-columns:1fr;gap:16px}
+  .step{display:grid;grid-template-columns:42px 1fr;column-gap:10px}
+  .step-num{grid-row:span 2}
+  .step h3{align-self:end;margin-top:0}
+  .topic-panel{grid-template-columns:1fr;padding:19px}
+  .topic-illustration{grid-row:1;min-height:150px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+  .settings-backdrop{background:#211b16aa}
+}
+@media(max-width:680px){
+  .header{height:68px}
+  .menu{display:grid}
+  .nav-links{
+    display:none;position:absolute;top:62px;inset-inline:15px;z-index:60;padding:12px;
+    flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);
+    border-radius:15px;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:9px 6px;font-size:14px}
+  .nav-links a::after{display:none}
+  .nav>.btn-primary{display:none}
+  .hero{padding:28px 0 44px}
+  .section{padding:46px 0}
+  .row-2{grid-template-columns:1fr}
+  .modal{padding:22px 18px}
+}
+@media(max-width:420px){
+  :root{--wrap:calc(100% - 28px)}
+  .hero h1{font-size:34px}
+  .event-grid,.group-grid{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   پنل مدیریت
+   ========================================================= */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px;scrollbar-width:thin}
+.tab{border:1px solid var(--line);background:#fbf7f0;color:#6b6255;border-radius:99px;padding:6px 13px;font-size:12.5px;white-space:nowrap;font-weight:600}
+.tab.active{background:var(--brown);border-color:var(--brown);color:#fff}
+.admin-body{min-height:220px}
+.admin-h{font-size:13.5px;color:var(--brown);margin:20px 0 8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+@media(max-width:520px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fbf7f0;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi span{display:block;font-size:11px;color:var(--muted)}
+.kpi b{display:block;font-size:22px;color:var(--brown);line-height:1.5}
+.kpi small{font-size:10px;color:#9a9186}
+.admin-chart{display:flex;align-items:flex-end;gap:4px;height:130px;padding:10px 8px 6px;background:#fbf7f0;border:1px solid var(--line);border-radius:14px}
+.admin-chart .acol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.admin-chart .abar{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#b08f6d,#7d5c42);min-height:3px;transition:height .3s}
+.admin-chart .acol:hover .abar{background:linear-gradient(180deg,var(--rust),#a9562f)}
+.admin-chart span{font-size:8.5px;color:var(--muted);white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+.admin-table th{background:#f4ede2;text-align:right;padding:9px 10px;font-weight:700;color:#5e564b;white-space:nowrap}
+.admin-table td{padding:9px 10px;border-top:1px solid #f1eade;vertical-align:middle;white-space:nowrap}
+.admin-table tr:hover td{background:#fdfaf5}
+.admin-table .btn-sm{padding:4px 9px;font-size:11px}
+.msg-card{background:#fbf7f0;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.msg-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:5px}
+.msg-card p{margin:0 0 7px;font-size:13px;line-height:1.8}
+
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar" hidden>
+  ⚙️ نسخهٔ نمایشی: داده‌ها فقط در همین مرورگر ذخیره می‌شوند. برای اتصال به Google Sheets، آدرس <code>API_URL</code> را در تنظیمات بالای فایل <code>index.html</code> بگذار.
+</div>
+
+<header class="header">
+  <nav class="wrap nav" aria-label="ناوبری اصلی">
+    <a class="brand" href="#home"><span class="logo">☕</span><span id="brandName">کافه گفتگو</span></a>
+    <button class="menu" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">دربارهٔ ما</a>
+      <a href="#events">دورهمی بعدی</a>
+      <a href="#study">اتاق مطالعه</a>
+      <a href="#community">هم‌مسیرها</a>
+      <a href="#faq">پرسش‌ها</a>
+    </div>
+    <button class="btn btn-primary" data-open="signup">رزرو جای من ←</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="label"><i></i> دورهمی حضوری · هر هفته</span>
+        <h1>یک فنجان قهوه،<br><em>یک گفت‌وگوی تازه</em></h1>
+        <p>جایی برای مکث کردن، شنیدن و آشنا شدن. هر هفته دور یک موضوع ساده جمع می‌شویم؛ بی‌تکلف، صمیمی و همراه با قهوه.</p>
+        <div class="actions">
+          <button class="btn btn-primary" data-open="signup">برای دورهمی بعدی جا بگیر ←</button>
+          <a class="btn btn-quiet" href="#about">بیشتر آشنا شو</a>
+        </div>
+        <div class="proof">
+          <div class="faces"><span>🙂</span><span>🌿</span><span>☀️</span><span>☕</span></div>
+          <span id="proofText">جمعی کوچک، گفت‌وگویی بزرگ</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="تصویر فنجان قهوه">
+        <div class="halo"></div>
+        <div class="scene">
+          <div class="steam"><span></span><span></span><span></span></div>
+          <div class="cup"><div class="coffee"></div>گفتگو</div>
+        </div>
+        <div class="float float-top" id="heroTime">🗓️ پنجشنبه‌ها، ۱۸ تا ۲۰</div>
+        <div class="float float-bottom">💬 اینجا همه شنیده می‌شوند</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STATS ======= -->
+  <section class="stats" aria-label="آمار جامعه">
+    <div class="wrap stats-inner">
+      <div><b id="statEvents">—</b><span>رویداد منتشرشده</span></div>
+      <div><b id="statSeats">—</b><span>صندلی رزرو‌شده</span></div>
+      <div><b id="statGroups">—</b><span>گروه هم‌مسیر</span></div>
+      <div><b id="statStudy">—</b><span>ساعت مطالعهٔ ثبت‌شده</span></div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">قرارمان همین‌جاست</span>
+        <h2>نه سخنرانی، نه قضاوت؛ فقط گفت‌وگو</h2>
+        <p>فضایی امن و گرم برای آدم‌هایی که دوست دارند با هم فکر کنند و از نگاه‌های تازه چیز یاد بگیرند.</p>
+      </div>
+      <div class="features" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+        <article class="card"><div style="font-size:26px">🫶</div><h3>صمیمی و امن</h3><p class="hint">با احترام به تفاوت‌ها حرف می‌زنیم، خوب گوش می‌دهیم و به تجربه‌های هم جا می‌دهیم.</p></article>
+        <article class="card"><div style="font-size:26px">🌱</div><h3>موضوعی تازه هر هفته</h3><p class="hint">از دوستی و عادت‌ها تا سفر و کتاب؛ موضوع‌ها از دل زندگی روزمره انتخاب می‌شوند.</p></article>
+        <article class="card"><div style="font-size:26px">☕</div><h3>قهوه و آدم‌های تازه</h3><p class="hint">در جمعی کوچک آشنا می‌شویم و گفت‌وگویی می‌سازیم که بعد از کافه هم ادامه دارد.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= EVENTS ======= -->
+  <section class="section" id="events" style="background:#f8f3ea">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">قرار بعدی ما</span>
+        <h2>دورهمی‌های پیشِ رو</h2>
+        <p>رویداد دلخواهت را انتخاب کن و جایت را رزرو کن. ظرفیت هر دورهمی محدود است.</p>
+        <div class="row-actions">
+          <button class="btn btn-quiet btn-sm" id="refreshEvents">به‌روزرسانی ↻</button>
+          <button class="btn btn-primary btn-sm" data-open="signup">ثبت‌نام در دورهمی ←</button>
+        </div>
+      </div>
+      <div class="event-grid" id="eventsList">
+        <div class="loading"><span class="spinner"></span> در حال دریافت برنامه‌ها…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TOPICS ======= -->
+  <section class="section" id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">هر هفته یک بهانه</span>
+        <h2>موضوع گفت‌وگو را انتخاب کن</h2>
+        <p>روی یکی از موضوع‌ها بزن تا توضیحش را ببینی؛ بعد با همان موضوع ثبت‌نام کن.</p>
+      </div>
+      <div class="topic-panel">
+        <div>
+          <span class="eyebrow">موضوع منتخب</span>
+          <h3 id="topicTitle">دوستی؛ چطور رابطه‌های خوب می‌سازیم؟</h3>
+          <p id="topicDesc">دربارهٔ دوستی‌های قدیمی و تازه، مرزهای سالم و چیزهایی حرف می‌زنیم که یک رابطه را ماندگار می‌کند.</p>
+          <div class="topics-chips" id="topicChips" style="margin-top:16px"></div>
+        </div>
+        <div class="topic-illustration" id="topicEmoji" aria-hidden="true">🫶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STUDY ======= -->
+  <section class="section study" id="study">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">اتاق مطالعه</span>
+        <h2>ساعت مطالعه‌ات را ثبت کن</h2>
+        <p>یک تایمر ساده برای تمرکز، و گزارشی از هفت روز گذشته. می‌توانی ناشناس بمانی — فقط یک نام مستعار کافی است.</p>
+      </div>
+      <div class="study-grid">
+        <div class="card">
+          <h3>تایمر تمرکز</h3>
+          <p class="hint">شروع کن، تمرکز کن، و در پایان جلسه ثبتش کن.</p>
+          <div class="timer">
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div class="timer-sub" id="timerSub">۲۵ دقیقه تمرکز پیشنهادی</div>
+            <div class="timer-actions">
+              <button class="btn btn-primary btn-sm" id="timerStart">شروع</button>
+              <button class="btn btn-quiet btn-sm" id="timerPause" disabled>توقف</button>
+              <button class="btn btn-quiet btn-sm" id="timerReset" disabled>بازنشانی</button>
+            </div>
+          </div>
+          <form id="studyForm">
+            <div class="row-2">
+              <label class="field"><span>نام مستعار</span><input name="nickname" id="nicknameInput" maxlength="40" required placeholder="مثلاً نازنین"></label>
+              <label class="field"><span>درس / موضوع</span>
+                <select name="subject" required>
+                  <option value="">انتخاب کن…</option>
+                  <option>ریاضی</option><option>فیزیک</option><option>شیمی</option><option>زیست</option>
+                  <option>ادبیات فارسی</option><option>عربی</option><option>زبان انگلیسی</option>
+                  <option>مطالعهٔ آزاد</option><option>برنامه‌نویسی</option><option>سایر</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label class="field"><span>مدت (دقیقه)</span><input name="minutes" id="minutesInput" type="number" min="1" max="600" value="25" required></label>
+              <label class="field"><span>تاریخ</span><input name="study_date" id="dateInput" type="date" required></label>
+            </div>
+            <label class="field"><span>هدف روزانه (دقیقه)</span><input name="goal_min" type="number" min="10" max="720" value="60"></label>
+            <button class="btn btn-primary btn-block" type="submit">ثبت ساعت مطالعه</button>
+            <div class="notice" id="studyNotice" role="status"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>هفت روز گذشته</h3>
+          <p class="hint" id="studyChartHint">در حال بارگذاری…</p>
+          <div class="week-chart" id="weekChart" aria-hidden="true"></div>
+          <div class="mini-stats">
+            <div><b id="wkTotal">۰</b><span>دقیقهٔ این هفته</span></div>
+            <div><b id="wkAvg">۰</b><span>میانگین روزانه</span></div>
+            <div><b id="wkStreak">۰</b><span>روز پیوسته</span></div>
+          </div>
+          <ul class="log-list" id="studyLog"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= COMMUNITY ======= -->
+  <section class="section" id="community">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">هم‌مسیرها</span>
+        <h2>آدم‌های هم‌مسیرت را پیدا کن</h2>
+        <p>گروه‌های کوچک برای درس خواندن، تمرین زبان، کتاب‌خوانی و پروژه‌های مشترک. شمارهٔ تماس هیچ‌کس عمومی نمی‌شود؛ فقط نام مستعار دیده می‌شود.</p>
+        <div class="row-actions"><button class="btn btn-primary btn-sm" data-open="group">ساخت گروه +</button></div>
+      </div>
+      <div class="filter-row">
+        <input class="search-input" id="groupSearch" placeholder="جست‌وجوی گروه یا موضوع…" aria-label="جست‌وجوی گروه">
+        <select class="select-input" id="groupArea" aria-label="محدوده">
+          <option value="">همهٔ محدوده‌ها</option>
+        </select>
+      </div>
+      <div class="group-grid" id="groupsList">
+        <div class="loading"><span class="spinner"></span> در حال دریافت گروه‌ها…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STEPS ======= -->
+  <section class="section" style="background:#f8f3ea">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">ساده و بی‌دردسر</span><h2>چطور به جمع ما اضافه شوی؟</h2></div>
+      <div class="steps">
+        <article class="step"><span class="step-num">۱</span><h3>جایت را رزرو کن</h3><p>فرم کوتاه را پر کن تا برای هماهنگی با تو در تماس باشیم.</p></article>
+        <article class="step"><span class="step-num">۲</span><h3>به کافه بیا</h3><p>زمان و نشانی دقیق بعد از هماهنگی برایت فرستاده می‌شود.</p></article>
+        <article class="step"><span class="step-num">۳</span><h3>حرف بزن یا گوش کن</h3><p>هر طور راحتی شرکت کن؛ شنونده بودن هم کاملاً پذیرفته است.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <div class="quote-card">
+        <blockquote>گاهی یک گفت‌وگوی خوب، همان چیزی است که هفته‌مان کم دارد.</blockquote>
+        <p>یک میز کوچک، چند آدم کنجکاو و فرصتی برای شنیدن</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FAQ ======= -->
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">سؤال‌های معمول</span><h2>قبل از آمدن شاید بپرسی</h2></div>
+      <div class="faq-list">
+        <details open><summary>برای شرکت باید موضوع را از قبل بلد باشم؟</summary><p>نه. این دورهمی کلاس یا جلسهٔ تخصصی نیست. تجربه و کنجکاوی شما کافی است و می‌توانید فقط شنونده باشید.</p></details>
+        <details><summary>اگر خجالتی باشم یا نخواهم زیاد حرف بزنم چه؟</summary><p>کاملاً اشکالی ندارد. حضور و گوش دادن هم بخشی از گفت‌وگوست؛ هیچ‌کس مجبور به صحبت کردن نمی‌شود.</p></details>
+        <details><summary>اطلاعات من کجا ذخیره می‌شود؟</summary><p>نام و راه ارتباطی‌ات فقط برای هماهنگی همان دورهمی در پروندهٔ برگزارکننده ذخیره می‌شود و در سایت نمایش داده نمی‌شود. شمارهٔ تماس هیچ‌وقت عمومی نیست. اگر اطلاعاتت را حذف بخواهی، از طریق «تماس با ما» بگو تا پاک شود.</p></details>
+        <details><summary>هزینه و نشانی کافه چیست؟</summary><p>هزینه و نشانی دقیق هنگام هماهنگی اعلام می‌شود.</p></details>
+        <details><summary>گروه‌ها و اتاق مطالعه چطور کار می‌کنند؟</summary><p>گروه‌ها را خودِ بچه‌ها می‌سازند و موضوع و محدودهٔ آن را انتخاب می‌کنند؛ درخواست عضویت با نام مستعار ثبت می‌شود. ساعت مطالعه هم به‌صورت ناشناس ثبت می‌شود و فقط برای گزارش پیشرفت خودت استفاده می‌شود.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="#home"><span class="logo">☕</span><span>کافه گفتگو</span></a>
+      <p>یک جای گرم برای حرف‌های خوب.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#about">دربارهٔ ما</a>
+      <a href="#events">دورهمی بعدی</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#" data-open="contact">تماس با ما</a>
+      <a href="#" data-open="admin" style="opacity:.55">ورود مدیر</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= MODAL: signup ======= -->
+<div class="modal-bg" id="modal-signup" role="dialog" aria-modal="true" aria-labelledby="signupHeading">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="بستن">×</button>
+    <h2 id="signupHeading">جایت را رزرو کن ☕</h2>
+    <p class="sub">اطلاعاتت را وارد کن تا برای هماهنگی دورهمی با تو در تماس باشیم.</p>
+    <form id="signupForm">
+      <label class="field"><span>دورهمی</span>
+        <select name="event_id" id="signupEventSelect" required></select>
+      </label>
+      <div class="row-2">
+        <label class="field"><span>نام و نام خانوادگی</span><input name="full_name" autocomplete="name" maxlength="60" required placeholder="مثلاً نازنین رضایی"></label>
+        <label class="field"><span>ایمیل یا شماره تماس</span><input name="contact" inputmode="email" maxlength="120" required placeholder="راه ارتباطی دلخواهت"></label>
+      </div>
+      <div class="row-2">
+        <label class="field"><span>مقطع تحصیلی</span>
+          <select name="grade">
+            <option value="">انتخاب کن…</option>
+            <option>دبستان</option><option>متوسطهٔ اول</option><option>متوسطهٔ دوم</option>
+            <option>دانشجو</option><option>فارغ‌التحصیل</option><option>سایر</option>
+          </select>
+        </label>
+        <label class="field"><span>محدوده (اختیاری)</span><input name="area" maxlength="60" placeholder="مثلاً مرکز شهر"></label>
+      </div>
+      <label class="field"><span>یادداشت (اختیاری)</span><textarea name="note" maxlength="300" placeholder="چیزی که دوست داری بدانیم…"></textarea></label>
+      <label class="check"><input type="checkbox" required id="consentBox"><span>می‌دانم نام و راه ارتباطی‌ام فقط برای هماهنگی این دورهمی استفاده می‌شود و به‌صورت عمومی نمایش داده نمی‌شود.</span></label>
+      <button class="btn btn-primary" type="submit">ثبت‌نام</button>
+      <div class="notice" id="signupNotice" role="status"></div>
+      <div class="privacy" id="signupPrivacy">اطلاعات این فرم در پروندهٔ برگزارکننده ثبت می‌شود.</div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL: group ======= -->
+<div class="modal-bg" id="modal-group" role="dialog" aria-modal="true" aria-labelledby="groupHeading">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="بستن">×</button>
+    <h2 id="groupHeading">یک گروه هم‌مسیر بساز</h2>
+    <p class="sub">موضوع و محدوده را مشخص کن تا بقیه بتوانند پیدا کنند.</p>
+    <form id="groupForm">
+      <label class="field"><span>نام گروه</span><input name="name" maxlength="60" required placeholder="مثلاً حل تمرین ریاضی دهم"></label>
+      <div class="row-2">
+        <label class="field"><span>موضوع</span>
+          <select name="topic" required>
+            <option value="">انتخاب کن…</option>
+            <option>ریاضی</option><option>فیزیک</option><option>شیمی</option><option>زیست</option>
+            <option>ادبیات</option><option>زبان انگلیسی</option><option>عربی</option>
+            <option>کتاب‌خوانی</option><option>برنامه‌نویسی</option><option>کنکور</option><option>مهارت نرم</option>
+          </select>
+        </label>
+        <label class="field"><span>محدوده</span><input name="area" maxlength="60" required placeholder="مثلاً همان محله"></label>
+      </div>
+      <div class="row-2">
+        <label class="field"><span>مقطع</span>
+          <select name="grade"><option value="">همه</option><option>متوسطهٔ اول</option><option>متوسطهٔ دوم</option><option>دانشجو</option></select>
+        </label>
+        <label class="field"><span>حداکثر اعضا</span><input name="max_members" type="number" min="2" max="40" value="12" required></label>
+      </div>
+      <label class="field"><span>توضیح کوتاه</span><textarea name="description" maxlength="400" required placeholder="چه کاری می‌کنید و چه زمانی جمع می‌شوید؟"></textarea></label>
+      <div class="row-2">
+        <label class="field"><span>نام نمایشی تو</span><input name="owner_nickname" maxlength="40" required placeholder="این تنها چیزی است که دیده می‌شود"></label>
+        <label class="field"><span>راه ارتباطی (خصوصی)</span><input name="contact" maxlength="120" required placeholder="فقط برای مدیریت گروه"></label>
+      </div>
+      <button class="btn btn-primary" type="submit">ساخت گروه</button>
+      <div class="notice" id="groupNotice" role="status"></div>
+      <div class="privacy">شمارهٔ تماس تو برای اعضای دیگر نمایش داده نمی‌شود.</div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL: join group ======= -->
+<div class="modal-bg" id="modal-join" role="dialog" aria-modal="true" aria-labelledby="joinHeading">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="بستن">×</button>
+    <h2 id="joinHeading">درخواست عضویت</h2>
+    <p class="sub" id="joinSub"></p>
+    <form id="joinForm">
+      <input type="hidden" name="group_id" id="joinGroupId">
+      <label class="field"><span>نام نمایشی</span><input name="nickname" maxlength="40" required placeholder="با چه نامی معرفی شوی؟"></label>
+      <div class="row-2">
+        <label class="field"><span>محدوده</span><input name="area" maxlength="60" placeholder="اختیاری"></label>
+        <label class="field"><span>مقطع</span>
+          <select name="grade"><option value="">اختیاری</option><option>متوسطهٔ اول</option><option>متوسطهٔ دوم</option><option>دانشجو</option></select>
+        </label>
+      </div>
+      <label class="field"><span>راه ارتباطی (خصوصی)</span><input name="contact" maxlength="120" required placeholder="فقط برای هماهنگی گروه"></label>
+      <button class="btn btn-primary" type="submit">ارسال درخواست</button>
+      <div class="notice" id="joinNotice" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL: contact ======= -->
+<div class="modal-bg" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="contactHeading">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="بستن">×</button>
+    <h2 id="contactHeading">با ما حرف بزن</h2>
+    <p class="sub">پیشنهاد، سؤال یا انتقاد؟ برایمان بنویس.</p>
+    <form id="contactForm">
+      <div class="row-2">
+        <label class="field"><span>نام</span><input name="name" maxlength="60" required></label>
+        <label class="field"><span>ایمیل یا شماره</span><input name="contact" maxlength="120" placeholder="اختیاری"></label>
+      </div>
+      <label class="field"><span>پیام</span><textarea name="body" maxlength="1000" required></textarea></label>
+      <button class="btn btn-primary" type="submit">ارسال پیام</button>
+      <div class="notice" id="contactNotice" role="status"></div>
+      <div class="privacy" id="contactChannels"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ======= MODAL: admin ======= -->
+<div class="modal-bg" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="adminHeading">
+  <div class="modal wide">
+    <button class="modal-close" data-close aria-label="بستن">×</button>
+    <div id="adminLoginView">
+      <h2 id="adminHeading">ورود مدیر</h2>
+      <p class="sub">این بخش فقط برای برگزارکننده است.</p>
+      <form id="adminLoginForm">
+        <label class="field"><span>ایمیل</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="field"><span>رمز</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">ورود</button>
+        <div class="notice" id="adminLoginNotice" role="status"></div>
+      </form>
+    </div>
+    <div id="adminPanelView" hidden>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div><h2 style="margin:0">پنل مدیریت</h2><p class="sub" id="adminWho" style="margin:2px 0 0"></p></div>
+        <button class="btn btn-quiet btn-sm" id="adminLogout">خروج</button>
+      </div>
+      <div class="tabs" id="adminTabs" role="tablist">
+        <button class="tab active" data-tab="overview" role="tab">نمای کلی</button>
+        <button class="tab" data-tab="events" role="tab">رویدادها</button>
+        <button class="tab" data-tab="signups" role="tab">ثبت‌نام‌ها</button>
+        <button class="tab" data-tab="study" role="tab">مطالعه</button>
+        <button class="tab" data-tab="groups" role="tab">گروه‌ها</button>
+        <button class="tab" data-tab="messages" role="tab">پیام‌ها</button>
+        <button class="tab" data-tab="settings" role="tab">تنظیمات</button>
+      </div>
+      <div id="adminBody" class="admin-body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.__CAFE__ = {"API_URL": "https://script.google.com/macros/s/AKfycbzEnwoHa6bvebvk7nOAbeY2qd2Y1YZfBtGFh8Rvn0CWg4qSQq0-cMUq5Purw6tl9Tw/exec", "SITE_NAME": "کافه گفتگو"};
+</script>
+<script>
+/* =========================================================
+   کافه گفتگو — منطق سایت
+   داده‌ها از Google Apps Script (Google Sheets) می‌آید.
+   اگر API_URL تنظیم نشده باشد، سایت در «حالت نمایشی»
+   با localStorage کار می‌کند تا بتوانی ظاهر را ببینی.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- تنظیمات ---------- */
+  var CFG = Object.assign({
+    API_URL: '',
+    SITE_NAME: 'کافه گفتگو',
+    ADMIN_HINT: ''
+  }, window.__CAFE__ || {});
+
+  var DEMO = !CFG.API_URL || CFG.API_URL.indexOf('http') !== 0;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // اگر مرورگر/آی‌فریم اجازهٔ localStorage ندهد، در حافظه نگه می‌داریم تا صفحه خالی نشود
+  var mem = {};
+  var canLS = (function () {
+    try { localStorage.setItem('cafe.__t', '1'); localStorage.removeItem('cafe.__t'); return true; }
+    catch (e) { return false; }
+  })();
+  var store = {
+    get: function (k, d) {
+      if (!canLS) return mem[k] === undefined ? d : mem[k];
+      try { var v = localStorage.getItem('cafe.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      if (!canLS) { mem[k] = v; return; }
+      try { localStorage.setItem('cafe.' + k, JSON.stringify(v)); } catch (e) { mem[k] = v; }
+    }
+  };
+  var state = { events: [], groups: [], stats: {}, adminToken: store.get('adminToken', ''), adminEmail: '' };
+
+  /* ---------- ابزار نمایش ---------- */
+  var FA = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[+d]; }); }
+  function faNum(n) { return fa(Number(n || 0).toLocaleString('en-US')); }
+  function bd(html) { return '<bdi>' + html + '</bdi>'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function parseDate(v) {
+    if (!v) return null;
+    var s = String(v).trim().replace(' ', 'T');
+    var d = new Date(s.length === 16 ? s + ':00' : s);
+    return isNaN(d) ? null : d;
+  }
+  function faDate(v, withTime) {
+    var d = parseDate(v);
+    if (!d) return '—';
+    try {
+      return new Intl.DateTimeFormat('fa-IR', withTime === false
+        ? { year: 'numeric', month: 'long', day: 'numeric' }
+        : { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }
+      ).format(d);
+    } catch (e) {
+      return d.toLocaleString();
+    }
+  }
+  function faWeekday(v) {
+    var d = parseDate(v);
+    if (!d) return '';
+    try { return new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }).format(d); } catch (e) { return ''; }
+  }
+  function faTime(v) {
+    var d = parseDate(v);
+    if (!d) return '';
+    try { return new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(d); } catch (e) { return ''; }
+  }
+  function isoToday() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function toast(msg, ok) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.style.background = ok === false ? '#8f3f2a' : '#29251f';
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 3600);
+  }
+  function notice(id, msg, isError) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('error', !!isError);
+    el.classList.add('show');
+  }
+  function clearNotice(id) { var el = $(id); if (el) { el.textContent = ''; el.classList.remove('show', 'error'); } }
+
+  /* ---------- لایهٔ ارتباط با سرور ---------- */
+  function apiGet(action, params) {
+    if (DEMO) return demo.get(action, params);
+    var qs = Object.keys(params || {}).filter(function (k) { return params[k] !== undefined && params[k] !== ''; })
+      .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    var url = CFG.API_URL + (CFG.API_URL.indexOf('?') > -1 ? '&' : '?') + 'action=' + encodeURIComponent(action) + (qs ? '&' + qs : '');
+    return fetch(url, { method: 'GET', redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return jsonp(url); }); // اگر CORS بسته بود، با JSONP دوباره تلاش کن
+  }
+  /** خواندن داده با JSONP؛ برای وقتی که میزبان درخواست cross-origin را محدود می‌کند */
+  function jsonp(url) {
+    return new Promise(function (resolve, reject) {
+      var name = 'cafeCb' + Math.floor(Math.random() * 1e9);
+      var s = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { finish(); reject(new Error('ارتباط با سرور برقرار نشد.')); }, 12000);
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        delete window[name];
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[name] = function (data) { finish(); resolve(data); };
+      s.onerror = function () { finish(); reject(new Error('ارتباط با سرور برقرار نشد.')); };
+      s.src = url + '&callback=' + name;
+      document.head.appendChild(s);
+    });
+  }
+  function apiPost(payload) {
+    if (DEMO) return demo.post(payload);
+    payload.fingerprint = fingerprint();
+    return fetch(CFG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Apps Script با text/plain بهتر کار می‌کند
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    })
+      .then(function (r) { return r.json(); })
+      .catch(function () {
+        throw new Error('ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کن؛ اگر تکرار شد، دسترسی Deploy باید روی «Anyone» باشد.');
+      });
+  }
+  function fingerprint() {
+    var f = store.get('fp', '');
+    if (!f) {
+      f = 'f' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      store.set('fp', f);
+    }
+    return f;
+  }
+
+  /* ============ حالت نمایشی (بدون سرور) ============ */
+  var demo = (function () {
+    function seed() {
+      if (store.get('demoSeeded')) return;
+      var base = new Date();
+      base.setDate(base.getDate() + ((4 - base.getDay() + 7) % 7 || 7));
+      base.setHours(18, 0, 0, 0);
+      var d1 = base.toISOString().slice(0, 16).replace('T', ' ');
+      var b2 = new Date(base.getTime() + 7 * 864e5);
+      var b3 = new Date(base.getTime() + 14 * 864e5);
+      store.set('events', [
+        { id: 'ev1', title: 'دوستی؛ چطور رابطه‌های خوب می‌سازیم؟', topic: 'دوستی', emoji: '🫶', description: 'دربارهٔ دوستی‌های قدیمی و تازه، مرزهای سالم و چیزهایی حرف می‌زنیم که یک رابطه را ماندگار می‌کند.', event_datetime: d1, duration_min: 120, location: 'کافه — نشانی پس از هماهنگی', capacity: 12, taken: 7, is_virtual: false, is_published: true },
+        { id: 'ev2', title: 'عادت‌های کوچک، تغییرهای بزرگ', topic: 'عادت‌ها', emoji: '🌱', description: 'دربارهٔ عادت‌هایی حرف می‌زنیم که روزهایمان را می‌سازند و راه‌های سادهٔ تغییرشان را بررسی می‌کنیم.', event_datetime: b2.toISOString().slice(0, 16).replace('T', ' '), duration_min: 120, location: 'کافه — نشانی پس از هماهنگی', capacity: 12, taken: 3, is_virtual: false, is_published: true },
+        { id: 'ev3', title: 'سفر؛ مقصد یا مسیر؟', topic: 'سفر', emoji: '🧳', description: 'از سفرهایی می‌گوییم که نگاهمان را عوض کردند؛ و اینکه بیشتر دل‌بستهٔ مقصدیم یا لحظه‌های راه.', event_datetime: b3.toISOString().slice(0, 16).replace('T', ' '), duration_min: 120, location: 'آنلاین — لینک پس از ثبت‌نام', capacity: 20, taken: 4, is_virtual: true, is_published: true }
+      ]);
+      store.set('groups', [
+        { id: 'g1', name: 'حل تمرین ریاضی دهم', topic: 'ریاضی', area: 'مرکز شهر', grade: 'متوسطهٔ دوم', description: 'هفته‌ای دو جلسه تمرین حل می‌کنیم و اشکال‌ها را با هم رفع می‌کنیم.', owner_nickname: 'آرش', max_members: 8, members: 5 },
+        { id: 'g2', name: 'کتاب‌خوانی چهارشنبه‌ها', topic: 'کتاب‌خوانی', area: 'کتابخانهٔ محله', grade: 'همه', description: 'هر دو هفته یک کتاب کوتاه می‌خوانیم و درباره‌اش حرف می‌زنیم.', owner_nickname: 'نگار', max_members: 10, members: 6 },
+        { id: 'g3', name: 'English Speaking Club', topic: 'زبان انگلیسی', area: 'آنلاین', grade: 'همه', description: 'هر جمعه یک ساعت انگلیسی حرف می‌زنیم؛ از سطح متوسط به بالا.', owner_nickname: 'Sara', max_members: 12, members: 9 }
+      ]);
+      store.set('demoSeeded', true);
+    }
+    function events() {
+      return store.get('events', []).filter(function (e) { return e.is_published !== false; })
+        .map(function (e) {
+          var cap = +e.capacity || 0, taken = +e.taken || 0;
+          return Object.assign({}, e, {
+            seats_left: cap ? Math.max(0, cap - taken) : null,
+            is_full: cap ? taken >= cap : false
+          });
+        });
+    }
+    function groups() { return store.get('groups', []); }
+    function study() { return store.get('study', []); }
+    function stats() {
+      var mins = study().reduce(function (a, s) { return a + (+s.minutes || 0); }, 0);
+      return {
+        events: events().length,
+        seats_taken: events().reduce(function (a, e) { return a + (+e.taken || 0); }, 0),
+        groups: groups().length,
+        study_hours: Math.round(mins / 60),
+        study_minutes: mins
+      };
+    }
+    return {
+      get: function (action) {
+        return new Promise(function (res) {
+          seed();
+          if (action === 'events') return res({ ok: true, data: events() });
+          if (action === 'groups') return res({ ok: true, data: groups() });
+          if (action === 'stats') return res({ ok: true, data: stats() });
+          if (action === 'study_mine') return res({ ok: true, data: study() });
+          res({ ok: false, error: 'demo' });
+        });
+      },
+      post: function (p) {
+        return new Promise(function (res) {
+          seed();
+          setTimeout(function () {
+            if (p.action === 'event_signup') {
+              var evs = store.get('events', []);
+              var ev = evs.filter(function (e) { return e.id === p.event_id; })[0];
+              if (!ev) return res({ ok: false, error: 'validation', message: 'رویداد پیدا نشد.' });
+              if (+ev.capacity && +ev.taken >= +ev.capacity) return res({ ok: false, error: 'full', message: 'ظرفیت این دورهمی پر شده است.' });
+              ev.taken = (+ev.taken || 0) + 1;
+              store.set('events', evs);
+              var list = store.get('signups', []);
+              list.push(p);
+              store.set('signups', list);
+              return res({ ok: true, data: { message: 'ثبت‌نام شد (نمایشی)' } });
+            }
+            if (p.action === 'study_log') {
+              var s = study();
+              s.push({ id: 's' + Date.now(), nickname: p.nickname, subject: p.subject, minutes: +p.minutes, study_date: p.study_date, goal_min: +p.goal_min, created_at: isoToday() });
+              store.set('study', s);
+              return res({ ok: true, data: { message: 'ثبت شد (نمایشی)' } });
+            }
+            if (p.action === 'group_create') {
+              var g = groups();
+              g.push({ id: 'g' + Date.now(), name: p.name, topic: p.topic, area: p.area, grade: p.grade, description: p.description, owner_nickname: p.owner_nickname, max_members: +p.max_members, members: 1 });
+              store.set('groups', g);
+              return res({ ok: true, data: { message: 'گروه ساخته شد (نمایشی)' } });
+            }
+            if (p.action === 'group_join') {
+              var gg = groups();
+              gg.forEach(function (x) { if (x.id === p.group_id) x.members = (+x.members || 0) + 1; });
+              store.set('groups', gg);
+              return res({ ok: true, data: { message: 'درخواست ثبت شد (نمایشی)' } });
+            }
+            if (p.action === 'message') return res({ ok: true, data: { message: 'پیام ثبت شد (نمایشی)' } });
+            if (p.action === 'admin_login') return res({ ok: false, error: 'unauthorized', message: 'در حالت نمایشی پنل مدیریت غیرفعال است. ابتدا API_URL را تنظیم کن.' });
+            if (p.action === 'admin') return res({ ok: false, error: 'demo', message: 'حالت نمایشی' });
+            res({ ok: false, error: 'demo' });
+          }, 380);
+        });
+      }
+    };
+  })();
+
+  /* ---------- مودال‌ها ---------- */
+  var autoCloseTimer = null;
+  function scheduleClose(ms) {
+    clearTimeout(autoCloseTimer);
+    autoCloseTimer = setTimeout(function () { closeModals(); }, ms);
+  }
+  function openModal(name) {
+    clearTimeout(autoCloseTimer); // تایمر بستنِ فرم قبلی نباید این مودال را ببندد
+    var el = $('#modal-' + name);
+    if (!el) return;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var focusable = el.querySelector('input:not([type=hidden]), select, textarea, button');
+    if (focusable) setTimeout(function () { focusable.focus(); }, 60);
+    if (name === 'signup') fillEventSelect();
+    if (name === 'admin') initAdmin();
+  }
+  function closeModals() {
+    $$('.modal-bg.open').forEach(function (m) {
+      m.classList.remove('open');
+      $$('.notice', m).forEach(function (n) { n.classList.remove('show', 'error'); });
+    });
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-open]');
+    if (opener) { e.preventDefault(); openModal(opener.getAttribute('data-open')); return; }
+    if (e.target.closest('[data-close]') || e.target.classList.contains('modal-bg')) closeModals();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
+
+  /* ---------- منو ---------- */
+  var menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  menuBtn.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '×' : '☰';
+  });
+  $$('#navLinks a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+
+  /* ============ رویدادها ============ */
+  function statusOf(ev) {
+    if (ev.is_full) return '<span class="status full">ظرفیت پر</span>';
+    var d = parseDate(ev.event_datetime);
+    var soon = d && (d - new Date()) < 36 * 3600 * 1000 && d > new Date();
+    return '<span class="status' + (soon ? ' soon' : '') + '">' + (soon ? 'به‌زودی' : 'ثبت‌نام باز') + '</span>';
+  }
+  function renderEvents() {
+    var box = $('#eventsList');
+    var list = (state.events || []).filter(function (e) { return e.is_published !== false; });
+    var now = new Date();
+    var upcoming = list.filter(function (e) { var d = parseDate(e.event_datetime); return !d || d >= now; });
+    var past = list.filter(function (e) { var d = parseDate(e.event_datetime); return d && d < now; });
+    var all = upcoming.concat(past);
+    if (!all.length) {
+      box.innerHTML = '<div class="empty">هنوز دورهمی‌ای منتشر نشده است. به‌زودی برنامهٔ بعدی اینجا می‌آید.</div>';
+      return;
+    }
+    box.innerHTML = all.map(function (ev) {
+      var cap = +ev.capacity || 0;
+      var taken = +ev.taken || 0;
+      var pct = cap ? Math.min(100, Math.round(taken / cap * 100)) : 0;
+      var isPast = parseDate(ev.event_datetime) < now;
+      return '' +
+        '<article class="event">' +
+          '<div class="event-header">' +
+            '<span class="date">🗓 ' + bd(esc(faWeekday(ev.event_datetime))) + ' · ' + bd(esc(faDate(ev.event_datetime, false))) + '</span>' +
+            (isPast ? '<span class="status" style="background:#eee;color:#777">برگزار شد</span>' : statusOf(ev)) +
+          '</div>' +
+          '<div class="emoji" aria-hidden="true">' + esc(ev.emoji || '☕') + '</div>' +
+          '<h3>' + esc(ev.title) + '</h3>' +
+          '<p>' + esc(ev.description || '') + '</p>' +
+          '<div class="event-meta">' +
+            '<span>🕕 ' + bd(esc(faTime(ev.event_datetime))) + (ev.duration_min ? ' · ' + bd(esc(fa(ev.duration_min))) + ' دقیقه' : '') + '</span>' +
+            '<span>' + (ev.is_virtual ? '💻 آنلاین' : '📍 ' + esc(ev.location || 'نشانی پس از هماهنگی')) + '</span>' +
+            (cap ? '<span>👥 ' + bd(esc(fa(taken))) + ' از ' + bd(esc(fa(cap))) + '</span>' : '<span>👥 جمع محدود</span>') +
+          '</div>' +
+          (cap ? '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : '') +
+          '<div class="event-foot">' +
+            '<span class="seats">' + (cap ? (ev.seats_left ? bd(esc(fa(ev.seats_left))) + ' جای خالی' : 'ظرفیت تکمیل') : 'ظرفیت آزاد') + '</span>' +
+            (isPast ? '<span class="btn btn-quiet btn-sm" style="opacity:.6">پایان‌یافته</span>'
+              : ev.is_full ? '<button class="btn btn-quiet btn-sm" data-open="signup">لیست انتظار</button>'
+              : '<button class="btn btn-primary btn-sm" data-signup="' + esc(ev.id) + '">رزرو جا ←</button>') +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-signup]');
+    if (!b) return;
+    openModal('signup');
+    var sel = $('#signupEventSelect');
+    if (sel) sel.value = b.getAttribute('data-signup');
+  });
+
+  function fillEventSelect() {
+    var sel = $('#signupEventSelect');
+    if (!sel) return;
+    var now = new Date();
+    var list = (state.events || []).filter(function (e) {
+      var d = parseDate(e.event_datetime);
+      return e.is_published !== false && (!d || d >= now);
+    });
+    if (!list.length) list = state.events.slice(0, 1);
+    sel.innerHTML = list.length
+      ? list.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.title) + ' — ' + esc(faDate(e.event_datetime, false)) + '</option>';
+        }).join('')
+      : '<option value="">دورهمی فعالی وجود ندارد</option>';
+  }
+
+  function renderTopics() {
+    var topics = [];
+    (state.events || []).forEach(function (e) {
+      if (!e.topic) return;
+      if (!topics.some(function (t) { return t.topic === e.topic; })) {
+        topics.push({ topic: e.topic, emoji: e.emoji || '☕', title: e.title, description: e.description, id: e.id });
+      }
+    });
+    if (!topics.length) {
+      topics = [
+        { topic: 'دوستی', emoji: '🫶', title: 'دوستی؛ چطور رابطه‌های خوب می‌سازیم؟', description: 'دربارهٔ دوستی‌های قدیمی و تازه، مرزهای سالم و چیزهایی که یک رابطه را ماندگار می‌کند.' },
+        { topic: 'عادت‌ها', emoji: '🌱', title: 'عادت‌های کوچک، تغییرهای بزرگ', description: 'عادت‌هایی که روزهایمان را می‌سازند و راه‌های سادهٔ تغییرشان.' },
+        { topic: 'سفر', emoji: '🧳', title: 'سفر؛ مقصد یا مسیر؟', description: 'سفرهایی که نگاهمان را عوض کردند؛ مقصد یا لحظه‌های راه؟' }
+      ];
+    }
+    var chips = $('#topicChips');
+    chips.innerHTML = topics.slice(0, 6).map(function (t, i) {
+      return '<button class="chip' + (i === 0 ? ' active' : '') + '" data-topic="' + esc(t.topic) + '" data-title="' + esc(t.title) + '" data-desc="' + esc(t.description || '') + '" data-emoji="' + esc(t.emoji) + '">' + esc(t.topic) + '</button>';
+    }).join('');
+    var first = topics[0];
+    $('#topicTitle').textContent = first.title;
+    $('#topicDesc').textContent = first.description || '';
+    $('#topicEmoji').textContent = first.emoji || '☕';
+  }
+  $('#topicChips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (!c) return;
+    $$('.chip', this).forEach(function (x) { x.classList.remove('active'); });
+    c.classList.add('active');
+    $('#topicTitle').textContent = c.getAttribute('data-title');
+    $('#topicDesc').textContent = c.getAttribute('data-desc');
+    $('#topicEmoji').textContent = c.getAttribute('data-emoji');
+  });
+
+  /* ============ گروه‌ها ============ */
+  function renderGroups() {
+    var box = $('#groupsList');
+    var q = ($('#groupSearch').value || '').trim().toLowerCase();
+    var area = $('#groupArea').value;
+    var list = (state.groups || []).filter(function (g) {
+      var hay = (g.name + ' ' + g.topic + ' ' + g.description + ' ' + g.area).toLowerCase();
+      return (!q || hay.indexOf(q) > -1) && (!area || g.area === area);
+    });
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">گروهی با این شرایط پیدا نشد. می‌توانی خودت یکی بسازی!</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (g) {
+      var full = +g.max_members > 0 && +g.members >= +g.max_members;
+      return '' +
+        '<article class="group">' +
+          '<div class="tags"><span class="tag sage">' + esc(g.topic || 'موضوع آزاد') + '</span>' +
+            (g.grade ? '<span class="tag">' + esc(g.grade) + '</span>' : '') +
+            (g.area ? '<span class="tag">📍 ' + esc(g.area) + '</span>' : '') + '</div>' +
+          '<h3>' + esc(g.name) + '</h3>' +
+          '<p class="desc">' + esc(g.description || '') + '</p>' +
+          '<div class="group-foot">' +
+            '<span>👥 ' + bd(esc(fa(g.members || 0))) + ' از ' + bd(esc(fa(g.max_members || 0))) + ' عضو</span>' +
+            (full ? '<span class="btn btn-quiet btn-sm" style="opacity:.6">تکمیل</span>'
+                  : '<button class="btn btn-sage btn-sm" data-join="' + esc(g.id) + '" data-name="' + esc(g.name) + '">درخواست عضویت</button>') +
+          '</div>' +
+        '</article>';
+    }).join('');
+  }
+  function fillAreaSelect() {
+    var sel = $('#groupArea');
+    var current = sel.value;
+    var areas = [];
+    (state.groups || []).forEach(function (g) { if (g.area && areas.indexOf(g.area) === -1) areas.push(g.area); });
+    sel.innerHTML = '<option value="">همهٔ محدوده‌ها</option>' + areas.map(function (a) {
+      return '<option value="' + esc(a) + '">' + esc(a) + '</option>';
+    }).join('');
+    sel.value = current;
+  }
+  $('#groupSearch').addEventListener('input', renderGroups);
+  $('#groupArea').addEventListener('change', renderGroups);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-join]');
+    if (!b) return;
+    $('#joinGroupId').value = b.getAttribute('data-join');
+    $('#joinSub').textContent = 'برای پیوستن به «' + b.getAttribute('data-name') + '» این فرم کوتاه را پر کن.';
+    var nick = $('#joinForm [name=nickname]');
+    if (nick && !nick.value) nick.value = store.get('nickname', '');
+    clearNotice('#joinNotice');
+    openModal('join');
+  });
+
+  /* ============ آمار ============ */
+  function renderStats() {
+    var s = state.stats || {};
+    $('#statEvents').textContent = s.events != null ? fa(s.events) : '—';
+    $('#statSeats').textContent = s.seats_taken != null ? fa(s.seats_taken) : '—';
+    $('#statGroups').textContent = s.groups != null ? fa(s.groups) : '—';
+    $('#statStudy').textContent = s.study_hours != null ? fa(s.study_hours) : '—';
+    if (s.seats_taken) $('#proofText').textContent = fa(s.seats_taken) + ' نفر تا امروز جایت را رزرو کرده‌اند';
+  }
+
+  /* ============ مطالعه ============ */
+  var timer = { running: false, seconds: 0, t: null };
+  function fmtClock(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return [h, m, s].map(function (x) { return String(x).padStart(2, '0'); }).join(':');
+  }
+  function paintTimer() {
+    var el = $('#timerDisplay');
+    el.textContent = fmtClock(timer.seconds);
+    el.style.color = timer.running ? 'var(--rust)' : '';
+  }
+  $('#timerStart').addEventListener('click', function () {
+    if (timer.running) return;
+    timer.running = true;
+    this.disabled = true;
+    $('#timerPause').disabled = false;
+    $('#timerReset').disabled = false;
+    timer.t = setInterval(function () { timer.seconds++; paintTimer(); }, 1000);
+    paintTimer();
+  });
+  $('#timerPause').addEventListener('click', function () {
+    if (!timer.running) return;
+    timer.running = false;
+    clearInterval(timer.t);
+    $('#timerStart').disabled = false;
+    $('#timerStart').textContent = 'ادامه';
+    this.disabled = true;
+    paintTimer();
+  });
+  $('#timerReset').addEventListener('click', function () {
+    clearInterval(timer.t);
+    timer.running = false; timer.seconds = 0;
+    $('#timerStart').disabled = false;
+    $('#timerStart').textContent = 'شروع';
+    $('#timerPause').disabled = true;
+    $('#timerReset').disabled = true;
+    paintTimer();
+    $('#timerSub').textContent = '۲۵ دقیقه تمرکز پیشنهادی';
+  });
+  function minutesFromTimer() {
+    return timer.seconds >= 60 ? Math.round(timer.seconds / 60) : 0;
+  }
+
+  var SUBJECT_NAMES = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+  function renderStudyChart(rows) {
+    var byDate = {};
+    (rows || []).forEach(function (r) {
+      byDate[r.study_date] = (byDate[r.study_date] || 0) + (+r.minutes || 0);
+    });
+    var days = [];
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var label;
+      try { label = new Intl.DateTimeFormat('fa-IR', { day: 'numeric' }).format(d); } catch (e) { label = String(d.getDate()); }
+      if (i === 0) label = 'امروز';
+      days.push({ key: key, label: label, minutes: byDate[key] || 0, today: i === 0 });
+    }
+    var max = Math.max.apply(null, days.map(function (d) { return d.minutes; }).concat([60]));
+    var chart = $('#weekChart');
+    chart.innerHTML = days.map(function (d) {
+      var h = Math.max(3, Math.round(d.minutes / max * 100));
+      return '<div class="col" title="' + esc(fa(d.minutes)) + ' دقیقه">' +
+        '<div class="bar-v' + (d.today ? ' is-today' : '') + '" style="height:' + h + '%"></div>' +
+        '<span class="lbl">' + esc(d.label) + '</span></div>';
+    }).join('');
+
+    var total = days.reduce(function (a, d) { return a + d.minutes; }, 0);
+    var activeDays = days.filter(function (d) { return d.minutes > 0; }).length;
+    var streak = 0;
+    for (var j = days.length - 1; j >= 0; j--) {
+      if (days[j].minutes > 0) streak++;
+      else if (!days[j].today) break;
+    }
+    $('#wkTotal').textContent = faNum(total);
+    $('#wkAvg').textContent = faNum(Math.round(total / 7));
+    $('#wkStreak').textContent = faNum(streak);
+    $('#studyChartHint').textContent = total
+      ? 'در هفت روز گذشته ' + faNum(total) + ' دقیقه مطالعه ثبت کرده‌ای.'
+      : 'هنوز مطالعه‌ای ثبت نشده است. با تایمر بالا شروع کن.';
+
+    var log = (rows || []).slice().sort(function (a, b) { return String(b.study_date + b.created_at).localeCompare(String(a.study_date + a.created_at)); }).slice(0, 8);
+    $('#studyLog').innerHTML = log.length ? log.map(function (r) {
+      return '<li><span class="subj">' + esc(r.subject) + ' · ' + bd(esc(faDate(r.study_date + ' 00:00', false))) + '</span><span class="mins">' + bd(esc(faNum(r.minutes))) + ' دقیقه</span></li>';
+    }).join('') : '<li style="justify-content:center;color:var(--muted)">لیست خالی است</li>';
+  }
+
+  function loadStudy() {
+    var nick = store.get('nickname', '');
+    if (!nick) { renderStudyChart([]); return Promise.resolve(); }
+    return apiGet('study_mine', { nickname: nick })
+      .then(function (r) { renderStudyChart(r.ok ? (r.data || []) : []); })
+      .catch(function () { renderStudyChart([]); });
+  }
+
+  /* ============ فرم‌ها ============ */
+  function busy(form, on, label) {
+    var btn = form.querySelector('button[type=submit]');
+    if (!btn) return;
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || 'در حال ارسال…'; btn.disabled = true; }
+    else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; }
+  }
+
+  $('#signupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    delete data.consent;
+    data.action = 'event_signup';
+    data.user_agent = navigator.userAgent.slice(0, 180);
+    clearNotice('#signupNotice');
+    if (!data.event_id) return notice('#signupNotice', 'دورهمی‌ای برای ثبت‌نام وجود ندارد.', true);
+    busy(form, true);
+    apiPost(data).then(function (r) {
+      busy(form, false);
+      if (r.ok) {
+        var msg = (r.data && r.data.message) || 'ثبت‌نام شد';
+        notice('#signupNotice', '✅ ' + msg + ' — برای هماهنگی با تو تماس می‌گیریم.');
+        toast('جایت رزرو شد ☕');
+        form.reset();
+        var c = $('#signupEventSelect');
+        if (c) fillEventSelect();
+        scheduleClose(2200);
+        refresh();
+      } else {
+        notice('#signupNotice', r.message || 'ثبت‌نام انجام نشد. دوباره تلاش کن.', true);
+      }
+    }).catch(function (err) {
+      busy(form, false);
+      notice('#signupNotice', err.message || 'خطای شبکه.', true);
+    });
+  });
+
+  $('#studyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    var fromTimer = minutesFromTimer();
+    if (fromTimer > 0 && (!data.minutes || +data.minutes === 25)) data.minutes = fromTimer;
+    data.minutes = +data.minutes;
+    data.action = 'study_log';
+    clearNotice('#studyNotice');
+    if (!data.nickname || data.nickname.trim().length < 2) return notice('#studyNotice', 'یک نام مستعار بنویس.', true);
+    busy(form, true);
+    store.set('nickname', data.nickname.trim());
+    apiPost(data).then(function (r) {
+      busy(form, false);
+      if (r.ok) {
+        notice('#studyNotice', '✅ ' + faNum(data.minutes) + ' دقیقه ثبت شد.');
+        toast('ثبت شد ✓');
+        $('#timerReset').click();
+        loadStudy();
+        refreshStats();
+      } else {
+        notice('#studyNotice', r.message || 'ثبت نشد.', true);
+      }
+    }).catch(function (err) { busy(form, false); notice('#studyNotice', err.message, true); });
+  });
+
+  $('#groupForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    data.action = 'group_create';
+    clearNotice('#groupNotice');
+    busy(form, true);
+    apiPost(data).then(function (r) {
+      busy(form, false);
+      if (r.ok) {
+        notice('#groupNotice', '✅ گروه ساخته شد.');
+        toast('گروه ساخته شد 🌱');
+        form.reset();
+        scheduleClose(1800);
+        refresh();
+      } else notice('#groupNotice', r.message || 'گروه ساخته نشد.', true);
+    }).catch(function (err) { busy(form, false); notice('#groupNotice', err.message, true); });
+  });
+
+  $('#joinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    data.action = 'group_join';
+    clearNotice('#joinNotice');
+    busy(form, true);
+    apiPost(data).then(function (r) {
+      busy(form, false);
+      if (r.ok) {
+        notice('#joinNotice', '✅ درخواستت ثبت شد؛ بعد از تأیید مدیر گروه خبر می‌شویم.');
+        toast('درخواست ارسال شد');
+        scheduleClose(2000);
+      } else notice('#joinNotice', r.message || 'ثبت نشد.', true);
+    }).catch(function (err) { busy(form, false); notice('#joinNotice', err.message, true); });
+  });
+
+  $('#contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    data.action = 'message';
+    clearNotice('#contactNotice');
+    busy(form, true);
+    apiPost(data).then(function (r) {
+      busy(form, false);
+      if (r.ok) { notice('#contactNotice', '✅ پیامت رسید. ممنون!'); form.reset(); }
+      else notice('#contactNotice', r.message || 'ارسال نشد.', true);
+    }).catch(function (err) { busy(form, false); notice('#contactNotice', err.message, true); });
+  });
+
+  /* ============ پنل مدیریت ============ */
+  var ADMIN_TABS = ['overview', 'events', 'signups', 'study', 'groups', 'messages', 'settings'];
+  function initAdmin() {
+    if (state.adminToken) {
+      $('#adminLoginView').hidden = true;
+      $('#adminPanelView').hidden = false;
+      $('#adminWho').textContent = state.adminEmail || 'مدیر';
+      adminLoad('overview');
+    } else {
+      $('#adminLoginView').hidden = false;
+      $('#adminPanelView').hidden = true;
+    }
+  }
+  function adminApi(op, extra) {
+    return apiPost(Object.assign({ action: 'admin', admin_token: state.adminToken, op: op }, extra || {}))
+      .then(function (r) {
+        if (!r.ok && (r.error === 'unauthorized')) {
+          state.adminToken = ''; store.set('adminToken', '');
+          $('#adminLoginView').hidden = false;
+          $('#adminPanelView').hidden = true;
+          throw new Error('نشست منقضی شده است. دوباره وارد شو.');
+        }
+        return r;
+      });
+  }
+  $('#adminLoginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    var data = Object.fromEntries(new FormData(form).entries());
+    clearNotice('#adminLoginNotice');
+    busy(form, true, 'ورود…');
+    apiPost({ action: 'admin_login', email: data.email, password: data.password }).then(function (r) {
+      busy(form, false);
+      if (r.ok) {
+        state.adminToken = r.data.token;
+        state.adminEmail = r.data.email || data.email;
+        store.set('adminToken', state.adminToken);
+        form.reset();
+        initAdmin();
+      } else notice('#adminLoginNotice', r.message || 'ایمیل یا رمز درست نیست.', true);
+    }).catch(function (err) { busy(form, false); notice('#adminLoginNotice', err.message, true); });
+  });
+  $('#adminLogout').addEventListener('click', function () {
+    adminApi('logout').catch(function () {}).then(function () {
+      state.adminToken = '';
+      store.set('adminToken', '');
+      closeModals();
+      toast('خارج شدی');
+    });
+  });
+  $('#adminTabs').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    $$('.tab', this).forEach(function (x) { x.classList.remove('active'); });
+    t.classList.add('active');
+    adminLoad(t.getAttribute('data-tab'));
+  });
+  function adminLoading() { $('#adminBody').innerHTML = '<div class="loading"><span class="spinner"></span> در حال بارگذاری…</div>'; }
+  function adminError(msg) { $('#adminBody').innerHTML = '<div class="empty">' + esc(msg) + '</div>'; }
+
+  function adminLoad(tab) {
+    adminLoading();
+    if (tab === 'overview') {
+      adminApi('overview').then(function (r) {
+        if (!r.ok) return adminError(r.message || 'خطا');
+        var d = r.data, t = d.totals;
+        var max = Math.max.apply(null, d.study_series.map(function (s) { return s.minutes; }).concat([60]));
+        $('#adminBody').innerHTML =
+          '<div class="kpi-grid">' +
+            kpi('رویدادها', t.events, t.published + ' منتشرشده') +
+            kpi('ثبت‌نام‌ها', t.signups, 'مجموع') +
+            kpi('درخواست عضویت', t.pending_members, 'در انتظار تأیید') +
+            kpi('ساعت مطالعه', t.study_hours, 'مجموع ثبت‌شده') +
+            kpi('گروه‌ها', t.groups, 'فعال') +
+            kpi('پیام‌های نخوانده', t.unread_messages, 'صندوق تماس') +
+          '</div>' +
+          '<h3 class="admin-h">مطالعهٔ ۱۴ روز گذشته</h3>' +
+          '<div class="admin-chart">' + d.study_series.map(function (s, i) {
+            var h = Math.max(3, Math.round(s.minutes / max * 100));
+            // فقط تاریخ هر دو روز نوشته می‌شود تا برچسب‌ها روی هم نیفتند
+            var showLabel = i % 2 === 1 || i === d.study_series.length - 1;
+            return '<div class="acol" title="' + esc(fa(s.minutes)) + ' دقیقه · ' + esc(faDate(s.date + ' 00:00', false)) + '">' +
+              '<div class="abar" style="height:' + h + '%"></div><span>' + (showLabel ? esc(fa(String(s.date).slice(8))) : '') + '</span></div>';
+          }).join('') + '</div>' +
+          '<h3 class="admin-h">آخرین ثبت‌نام‌ها</h3>' + adminTable(
+            ['نام', 'تماس', 'رویداد', 'تاریخ'],
+            d.recent_signups.map(function (s) { return [s.full_name, s.contact, s.event_title, faDate(s.created_at)]; })
+          );
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'events') {
+      adminApi('events').then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        $('#adminBody').innerHTML =
+          '<button class="btn btn-primary btn-sm" id="newEventBtn">ایجاد رویداد +</button>' +
+          adminTable(['عنوان', 'تاریخ', 'ظرفیت', 'وضعیت', ''],
+            r.data.map(function (e) {
+              return [
+                esc(e.title),
+                esc(faDate(e.event_datetime)),
+                esc(fa(e.taken)) + ' / ' + esc(fa(e.capacity || '∞')),
+                e.is_published ? 'منتشرشده' : 'پیش‌نویس',
+                '<button class="btn btn-quiet btn-sm" data-edit-event="' + esc(e.id) + '">ویرایش</button> ' +
+                '<button class="btn btn-quiet btn-sm" data-del-event="' + esc(e.id) + '">حذف</button>'
+              ];
+            }), true) +
+          '<div id="eventEditor"></div>';
+        $('#newEventBtn').addEventListener('click', function () { eventForm(null); });
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'signups') {
+      adminApi('signups', {}).then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        $('#adminBody').innerHTML =
+          '<div class="filter-row" style="margin-bottom:12px"><input class="search-input" id="admSignupSearch" placeholder="جست‌وجوی نام یا تماس…"></div>' +
+          adminTable(['نام', 'تماس', 'مقطع', 'رویداد', 'وضعیت', 'تاریخ', ''],
+            r.data.map(function (s) {
+              return [esc(s.full_name), esc(s.contact), esc(s.grade || '—'), esc(s.event_title), esc(s.status),
+                esc(faDate(s.created_at)),
+                '<button class="btn btn-quiet btn-sm" data-status="canceled" data-id="' + esc(s.id) + '">لغو</button> ' +
+                '<button class="btn btn-quiet btn-sm" data-del-signup="' + esc(s.id) + '">حذف</button>'];
+            }), true);
+        var q = $('#admSignupSearch');
+        if (q) q.addEventListener('input', function () {
+          var v = this.value.toLowerCase();
+          $$('#adminBody tbody tr').forEach(function (tr) {
+            tr.style.display = tr.textContent.toLowerCase().indexOf(v) > -1 ? '' : 'none';
+          });
+        });
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'study') {
+      adminApi('study').then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        $('#adminBody').innerHTML =
+          '<p class="hint">مجموع: ' + esc(faNum(r.data.total_minutes)) + ' دقیقه</p>' +
+          '<h3 class="admin-h">بر اساس نفر</h3>' +
+          adminTable(['نام مستعار', 'ساعت'], r.data.people.map(function (p) { return [esc(p.nickname), esc(fa(p.hours)) + ' ساعت']; })) +
+          '<h3 class="admin-h">آخرین ثبت‌ها</h3>' +
+          adminTable(['نام', 'درس', 'دقیقه', 'تاریخ'], r.data.rows.map(function (s) {
+            return [esc(s.nickname), esc(s.subject), esc(fa(s.minutes)), esc(faDate(s.study_date + ' 00:00', false))];
+          }));
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'groups') {
+      adminApi('groups').then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        $('#adminBody').innerHTML = adminTable(['گروه', 'موضوع', 'محدوده', 'اعضا', ''],
+          r.data.map(function (g) {
+            return [esc(g.name), esc(g.topic || '—'), esc(g.area || '—'), esc(fa(g.members)) + ' / ' + esc(fa(g.max_members)),
+              '<button class="btn btn-quiet btn-sm" data-members="' + esc(g.id) + '">اعضا</button> ' +
+              '<button class="btn btn-quiet btn-sm" data-del-group="' + esc(g.id) + '">حذف</button>'];
+          }), true) + '<div id="membersBox"></div>';
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'messages') {
+      adminApi('messages').then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        if (!r.data.length) return adminError('پیامی وجود ندارد.');
+        $('#adminBody').innerHTML = r.data.map(function (m) {
+          return '<div class="msg-card"><div class="msg-head"><b>' + esc(m.name) + '</b><span>' + esc(faDate(m.created_at)) + '</span></div>' +
+            '<p>' + esc(m.body) + '</p>' +
+            (m.contact ? '<div class="hint">راه ارتباط: ' + esc(m.contact) + '</div>' : '') +
+            (String(m.is_read) === 'TRUE' ? '<span class="tag">خوانده‌شده</span>'
+              : '<button class="btn btn-quiet btn-sm" data-read="' + esc(m.id) + '">علامت‌گذاری خوانده‌شده</button>') + '</div>';
+        }).join('');
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+    if (tab === 'settings') {
+      adminApi('config_get').then(function (r) {
+        if (!r.ok) return adminError(r.message);
+        var c = r.data;
+        var fields = [
+          ['site_name', 'نام سایت'], ['site_tagline', 'شعار'], ['contact_email', 'ایمیل تماس'],
+          ['contact_eitaa', 'کانال ایتا'], ['instagram', 'اینستاگرام'],
+          ['event_weekday', 'روز دورهمی'], ['event_time', 'ساعت دورهمی']
+        ];
+        $('#adminBody').innerHTML =
+          '<form id="configForm">' + fields.map(function (f) {
+            return '<label class="field"><span>' + esc(f[1]) + '</span><input name="' + f[0] + '" value="' + esc(c[f[0]] || '') + '"></label>';
+          }).join('') +
+          '<button class="btn btn-primary btn-sm" type="submit">ذخیرهٔ تنظیمات</button>' +
+          '<div class="notice" id="configNotice"></div></form>' +
+          '<p class="hint" style="margin-top:14px">اطلاعات تماس و روز/ساعت دورهمی، بلافاصله در سایت نمایش داده می‌شود.</p>';
+        $('#configForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var data = Object.fromEntries(new FormData(this).entries());
+          adminApi('config_set', { config: data }).then(function (res) {
+            if (res.ok) { notice('#configNotice', '✅ ذخیره شد.'); applySiteConfig(data); }
+            else notice('#configNotice', res.message || 'ذخیره نشد.', true);
+          });
+        });
+      }).catch(function (e) { adminError(e.message); });
+      return;
+    }
+  }
+
+  function kpi(label, value, sub) {
+    return '<div class="kpi"><span>' + esc(label) + '</span><b>' + esc(faNum(value)) + '</b><small>' + esc(sub) + '</small></div>';
+  }
+  function adminTable(headers, rows, raw) {
+    if (!rows || !rows.length) return '<div class="empty">موردی نیست.</div>';
+    return '<div class="table-wrap"><table class="admin-table"><thead><tr>' +
+      headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (c) { return '<td>' + (raw ? c : esc(c)) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  /* ---- ویرایشگر رویداد ---- */
+  function eventForm(ev) {
+    var box = $('#eventEditor');
+    box.innerHTML =
+      '<div class="card" style="margin-top:14px;background:#fbf7f0">' +
+      '<h3>' + (ev ? 'ویرایش رویداد' : 'رویداد جدید') + '</h3>' +
+      '<form id="eventForm"><input type="hidden" name="id" value="' + esc(ev ? ev.id : '') + '">' +
+      '<label class="field"><span>عنوان</span><input name="title" required value="' + esc(ev ? ev.title : '') + '"></label>' +
+      '<div class="row-2">' +
+      '<label class="field"><span>تاریخ و ساعت</span><input name="event_datetime" type="datetime-local" required value="' + esc(ev ? String(ev.event_datetime).replace(' ', 'T').slice(0, 16) : '') + '"></label>' +
+      '<label class="field"><span>مدت (دقیقه)</span><input name="duration_min" type="number" min="15" value="' + esc(ev ? ev.duration_min : 120) + '"></label>' +
+      '</div>' +
+      '<div class="row-2">' +
+      '<label class="field"><span>موضوع</span><input name="topic" value="' + esc(ev ? ev.topic : '') + '" placeholder="مثلاً دوستی"></label>' +
+      '<label class="field"><span>ایموجی</span><input name="emoji" maxlength="4" value="' + esc(ev ? ev.emoji : '☕') + '"></label>' +
+      '</div>' +
+      '<div class="row-2">' +
+      '<label class="field"><span>ظرفیت (۰ = نامحدود)</span><input name="capacity" type="number" min="0" value="' + esc(ev ? ev.capacity : 12) + '"></label>' +
+      '<label class="field"><span>مکان</span><input name="location" value="' + esc(ev ? ev.location : '') + '"></label>' +
+      '</div>' +
+      '<label class="field"><span>توضیح</span><textarea name="description">' + esc(ev ? ev.description : '') + '</textarea></label>' +
+      '<label class="check"><input type="checkbox" name="is_virtual"' + (ev && ev.is_virtual ? ' checked' : '') + '><span>رویداد آنلاین است</span></label>' +
+      '<label class="check"><input type="checkbox" name="is_published"' + (!ev || ev.is_published ? ' checked' : '') + '><span>منتشر شود (برای بازدیدکننده‌ها دیده شود)</span></label>' +
+      '<div style="display:flex;gap:8px;margin-top:6px">' +
+      '<button class="btn btn-primary btn-sm" type="submit">ذخیره</button>' +
+      '<button class="btn btn-quiet btn-sm" type="button" id="cancelEvent">انصراف</button></div>' +
+      '<div class="notice" id="eventNotice"></div></form></div>';
+    $('#cancelEvent').addEventListener('click', function () { box.innerHTML = ''; });
+    $('#eventForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = Object.fromEntries(new FormData(this).entries());
+      var payload = {
+        id: f.id || undefined,
+        title: f.title, description: f.description, topic: f.topic, emoji: f.emoji,
+        event_datetime: (f.event_datetime || '').replace('T', ' '),
+        duration_min: +f.duration_min, capacity: +f.capacity, location: f.location,
+        is_virtual: !!this.querySelector('[name=is_virtual]').checked,
+        is_published: this.querySelector('[name=is_published]').checked
+      };
+      adminApi('event_save', { event: payload }).then(function (r) {
+        if (r.ok) { toast('ذخیره شد ✓'); adminLoad('events'); refresh(); }
+        else notice('#eventNotice', r.message || 'ذخیره نشد.', true);
+      }).catch(function (err) { notice('#eventNotice', err.message, true); });
+    });
+  }
+
+  /* ---- کلیک‌های پنل ---- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var del = t.closest('[data-del-event]');
+    if (del && confirm('این رویداد و نمایش آن حذف شود؟')) {
+      adminApi('event_delete', { id: del.getAttribute('data-del-event') }).then(function () { adminLoad('events'); refresh(); });
+      return;
+    }
+    var ed = t.closest('[data-edit-event]');
+    if (ed) {
+      adminApi('events').then(function (r) {
+        var ev = (r.data || []).filter(function (x) { return x.id === ed.getAttribute('data-edit-event'); })[0];
+        if (ev) eventForm(ev);
+      });
+      return;
+    }
+    var st = t.closest('[data-status]');
+    if (st) {
+      adminApi('signup_status', { id: st.getAttribute('data-id'), status: st.getAttribute('data-status') })
+        .then(function () { adminLoad('signups'); refresh(); });
+      return;
+    }
+    var ds = t.closest('[data-del-signup]');
+    if (ds && confirm('این ثبت‌نام حذف شود؟')) {
+      adminApi('signup_delete', { id: ds.getAttribute('data-del-signup') }).then(function () { adminLoad('signups'); refresh(); });
+      return;
+    }
+    var dg = t.closest('[data-del-group]');
+    if (dg && confirm('گروه حذف شود؟')) {
+      adminApi('group_delete', { id: dg.getAttribute('data-del-group') }).then(function () { adminLoad('groups'); refresh(); });
+      return;
+    }
+    var mb = t.closest('[data-members]');
+    if (mb) {
+      adminApi('group_members', { group_id: mb.getAttribute('data-members') }).then(function (r) {
+        var box = $('#membersBox');
+        if (!box) return;
+        box.innerHTML = '<h3 class="admin-h">اعضای گروه</h3>' + adminTable(['نام', 'محدوده', 'وضعیت', ''],
+          (r.data || []).map(function (m) {
+            return [esc(m.nickname), esc(m.area || '—'), esc(m.status),
+              '<button class="btn btn-quiet btn-sm" data-member-status="approved" data-id="' + esc(m.id) + '">تأیید</button> ' +
+              '<button class="btn btn-quiet btn-sm" data-member-status="rejected" data-id="' + esc(m.id) + '">رد</button>'];
+          }), true);
+      });
+      return;
+    }
+    var ms = t.closest('[data-member-status]');
+    if (ms) {
+      adminApi('member_status', { id: ms.getAttribute('data-id'), status: ms.getAttribute('data-member-status') })
+        .then(function () { toast('وضعیت به‌روز شد'); });
+      return;
+    }
+    var rd = t.closest('[data-read]');
+    if (rd) {
+      adminApi('message_read', { id: rd.getAttribute('data-read') }).then(function () { adminLoad('messages'); });
+    }
+  });
+
+  /* ============ تنظیمات سایت ============ */
+  function applySiteConfig(c) {
+    if (!c) return;
+    if (c.site_name) {
+      $('#brandName').textContent = c.site_name;
+      document.title = c.site_name + ' | یک فنجان، یک گفت‌وگو';
+    }
+    if (c.event_weekday || c.event_time) {
+      $('#heroTime').textContent = '🗓️ ' + (c.event_weekday || 'پنجشنبه') + '‌ها، ' + (c.event_time || '۱۸ تا ۲۰');
+    }
+    var ch = [];
+    if (c.contact_email) ch.push('ایمیل: ' + c.contact_email);
+    if (c.contact_eitaa) ch.push('ایتا: ' + c.contact_eitaa);
+    if (c.instagram) ch.push('اینستاگرام: ' + c.instagram);
+    $('#contactChannels').textContent = ch.join(' · ');
+  }
+
+  /* ============ بارگذاری ============ */
+  function refreshStats() {
+    return apiGet('stats').then(function (r) {
+      if (r.ok) { state.stats = r.data; renderStats(); }
+    }).catch(function () {});
+  }
+  function refresh() {
+    var p = [
+      apiGet('events').then(function (r) { if (r.ok) state.events = r.data || []; }).catch(function () {}),
+      apiGet('groups').then(function (r) { if (r.ok) state.groups = r.data || []; }).catch(function () {}),
+      refreshStats()
+    ];
+    return Promise.all(p).then(function () {
+      renderEvents(); renderTopics(); renderGroups(); fillAreaSelect(); fillEventSelect();
+    });
+  }
+  $('#refreshEvents').addEventListener('click', function () {
+    this.textContent = 'در حال به‌روزرسانی…';
+    var btn = this;
+    refresh().then(function () { btn.textContent = 'به‌روزرسانی ↻'; toast('به‌روز شد'); });
+  });
+
+  function boot() {
+    if (DEMO) $('#demoBar').hidden = false;
+    $('#dateInput').value = isoToday();
+    var nick = store.get('nickname', '');
+    if (nick) {
+      $('#nicknameInput').value = nick;
+      var jn = $('#joinForm [name=nickname]');
+      if (jn) jn.value = nick;
+      var gn = $('#groupForm [name=owner_nickname]');
+      if (gn) gn.value = nick;
+    }
+    paintTimer();
+    refresh();
+    loadStudy();
+    if (!DEMO) {
+      apiGet('config').then(function (r) { if (r.ok) applySiteConfig(r.data); }).catch(function () {});
+    }
+    if (CFG.ADMIN_HINT) {
+      var p = $('#adminLoginNotice');
+      if (p) p.title = CFG.ADMIN_HINT;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64a8fc0de8a09f6',t:'MTc5NjM4NDY5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64a8fc0de8a09f6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
